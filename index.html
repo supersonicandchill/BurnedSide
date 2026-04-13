@@ -1,417 +1,775 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet"/>
-<title>Away Game — Christian Parent’s Playbook</title>
-<script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
-<script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0d0d0d">
+<title>Attack From The Burned Side • Sean Gray Quick Guide</title>
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { background: #f8f9fa; font-family: 'DM Sans', system-ui, sans-serif; color: #1a1a1a; line-height: 1.6; }
-button { cursor: pointer; }
-.progress-bar { height: 10px; background: #e9ecef; border-radius: 9999px; overflow: hidden; }
-.progress-fill { height: 100%; transition: width 0.5s ease; }
-.team-card { background: #fff; border: 1px solid #dee2e6; border-radius: 16px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.06); }
-.delete-btn { background: #fee2e2; color: #ef4444; border: none; width: 32px; height: 32px; border-radius: 8px; font-size: 18px; }
+  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Source+Sans+3:wght@400;500;600&display=swap');
+
+  /* ─── TOKENS ──────────────────────────────────────────────── */
+  :root {
+    --bg:        #0d0d0d;
+    --surface:   #161616;
+    --card:      #1c1c1c;
+    --border:    #2a2a2a;
+    --accent:    #ff4500;
+    --accent2:   #ff6b35;
+    --gold:      #ffaa00;
+    --text:      #f0f0f0;
+    --muted:     #9a9a9a;
+    --green:     #22c55e;
+    --radius:    10px;
+    --glow:      0 0 18px rgba(255,69,0,0.35);
+    --font-head: 'Oswald', 'Arial Narrow', sans-serif;
+    --font-body: 'Source Sans 3', 'Segoe UI', sans-serif;
+  }
+
+  /* ─── RESET ───────────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 16px; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    padding-bottom: env(safe-area-inset-bottom, 16px);
+    /* subtle noise texture */
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  }
+
+  /* ─── HEADER ──────────────────────────────────────────────── */
+  #sticky-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,13,13,0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--accent);
+    box-shadow: var(--glow);
+    padding: 0;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px 10px;
+  }
+
+  .header-logo {
+    font-size: 2.2rem;
+    line-height: 1;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 8px rgba(255,69,0,0.8));
+  }
+
+  .header-text { flex: 1; min-width: 0; }
+
+  .header-text h1 {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: clamp(0.95rem, 4vw, 1.15rem);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+    line-height: 1.15;
+    text-shadow: 0 0 12px rgba(255,69,0,0.5);
+  }
+
+  .header-text .subtitle {
+    font-family: var(--font-head);
+    font-size: clamp(0.65rem, 2.8vw, 0.78rem);
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* Progress bar */
+  .progress-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 16px 10px;
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 6px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+    border-radius: 99px;
+    transition: width 0.4s cubic-bezier(.4,0,.2,1);
+    box-shadow: 0 0 8px rgba(255,69,0,0.6);
+    width: 0%;
+  }
+
+  .progress-label {
+    font-family: var(--font-head);
+    font-size: 0.78rem;
+    color: var(--gold);
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    min-width: 56px;
+    text-align: right;
+  }
+
+  /* Search */
+  .search-wrap {
+    padding: 0 16px 12px;
+  }
+
+  #search-input {
+    width: 100%;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    padding: 10px 14px 10px 38px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    -webkit-appearance: none;
+  }
+
+  #search-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(255,69,0,0.18);
+  }
+
+  #search-input::placeholder { color: var(--muted); }
+
+  .search-wrap { position: relative; }
+  .search-icon {
+    position: absolute;
+    left: 27px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1rem;
+    pointer-events: none;
+    opacity: 0.6;
+  }
+
+  /* ─── MAIN CONTENT ────────────────────────────────────────── */
+  main {
+    padding: 16px 14px 32px;
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* ─── ACCORDION ───────────────────────────────────────────── */
+  details {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+
+  details.hidden-by-search { display: none; }
+
+  details[open] {
+    border-color: var(--accent);
+    box-shadow: 0 0 20px rgba(255,69,0,0.18);
+  }
+
+  details.completed {
+    border-color: var(--green);
+  }
+
+  details.completed > summary .section-num {
+    background: var(--green);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 14px;
+    cursor: pointer;
+    list-style: none;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    min-height: 64px;
+    position: relative;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+
+  summary::after {
+    content: '›';
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    font-size: 1.3rem;
+    color: var(--muted);
+    transition: transform 0.25s, color 0.2s;
+    line-height: 1;
+  }
+
+  details[open] > summary::after {
+    transform: translateY(-50%) rotate(270deg);
+    color: var(--accent);
+  }
+
+  .section-num {
+    font-family: var(--font-head);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 5px;
+    padding: 3px 8px;
+    flex-shrink: 0;
+    transition: background 0.3s;
+  }
+
+  .section-emoji { font-size: 1.5rem; flex-shrink: 0; }
+
+  .section-title {
+    font-family: var(--font-head);
+    font-size: clamp(0.85rem, 3.5vw, 1rem);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    line-height: 1.25;
+    flex: 1;
+    padding-right: 24px;
+  }
+
+  /* ─── CONTENT BODY ────────────────────────────────────────── */
+  .section-body {
+    padding: 0 14px 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-body ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 16px 0 14px;
+  }
+
+  .section-body ul li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: #e0e0e0;
+  }
+
+  .section-body ul li::before {
+    content: '▸';
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-size: 0.8rem;
+  }
+
+  /* Tac box */
+  .tac-box {
+    background: linear-gradient(135deg, rgba(255,69,0,0.1) 0%, rgba(255,106,53,0.05) 100%);
+    border: 1.5px solid rgba(255,69,0,0.45);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin: 14px 0 18px;
+  }
+
+  .tac-box .tac-label {
+    font-family: var(--font-head);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .tac-box .tac-label::before {
+    content: '';
+    display: inline-block;
+    width: 18px;
+    height: 2px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+
+  .tac-box p {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: #f0f0f0;
+    font-weight: 500;
+  }
+
+  /* Check row */
+  .check-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .check-row input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    accent-color: var(--green);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .check-row label {
+    font-family: var(--font-head);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  details.completed .check-row label { color: var(--green); }
+
+  /* ─── NO RESULTS ─────────────────────────────────────────── */
+  #no-results {
+    display: none;
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+    font-family: var(--font-head);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+  }
+
+  /* ─── FOOTER ─────────────────────────────────────────────── */
+  footer {
+    text-align: center;
+    padding: 24px 16px 32px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.75rem;
+    line-height: 1.7;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  footer strong { color: var(--accent2); }
+  footer .divider { margin: 0 6px; opacity: 0.3; }
+
+  /* ─── ANIMATIONS ─────────────────────────────────────────── */
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  details { animation: fadeSlideIn 0.35s ease both; }
+  details:nth-child(1) { animation-delay: 0.05s; }
+  details:nth-child(2) { animation-delay: 0.10s; }
+  details:nth-child(3) { animation-delay: 0.15s; }
+  details:nth-child(4) { animation-delay: 0.20s; }
+  details:nth-child(5) { animation-delay: 0.25s; }
+  details:nth-child(6) { animation-delay: 0.30s; }
+
+  .section-body {
+    animation: fadeSlideIn 0.25s ease;
+  }
+
+  /* Fire glow pulse on open header */
+  @keyframes glowPulse {
+    0%, 100% { box-shadow: 0 0 18px rgba(255,69,0,0.35); }
+    50%       { box-shadow: 0 0 30px rgba(255,69,0,0.55); }
+  }
+
+  #sticky-header { animation: glowPulse 3s ease-in-out infinite; }
+
+  /* ─── RESPONSIVE ─────────────────────────────────────────── */
+  @media (min-width: 480px) {
+    main { padding: 20px 20px 40px; gap: 14px; }
+    summary { padding: 18px 18px; }
+    .section-body { padding: 0 18px 22px; }
+    .header-top { padding: 16px 20px 12px; }
+    .progress-row { padding: 0 20px 12px; }
+    .search-wrap { padding: 0 20px 14px; }
+  }
 </style>
 </head>
 <body>
-<div id="root"></div>
-<script type="text/babel" data-presets="react">
-const { useState } = React;
 
-// ─── STORAGE ──────────────────────────────────────────────────────────────────
-function load(key, fb) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fb; } catch { return fb; } }
-function save(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch {} }
-let _c = Date.now();
-function uid() { return "x" + (++_c).toString(36); }
+<!-- ═══ STICKY HEADER ═══════════════════════════════════════════ -->
+<header id="sticky-header">
+  <div class="header-top">
+    <div class="header-logo">🔥</div>
+    <div class="header-text">
+      <h1>The Evolving Fireground</h1>
+      <div class="subtitle">Attack From The Burned Side &nbsp;•&nbsp; Sean Gray Quick Guide</div>
+    </div>
+  </div>
 
-// ─── COLORS ───────────────────────────────────────────────────────────────────
-const C = {
-  bg0: "#f8f9fa", bg1: "#ffffff", bg2: "#f1f3f5", bg3: "#e9ecef",
-  border: "#dee2e6", borderHi: "#ff8c00",
-  text: "#1a1a1a", textSub: "#495057", textMuted: "#6c757d",
-  orange: "#ff8c00", green: "#00b36b"
-};
+  <div class="progress-row">
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+    <div class="progress-label" id="progress-label">0 / 6</div>
+  </div>
 
-// ─── VIRTUES (Complete) ───────────────────────────────────────────────────────
-const VIRTUES = {
-  L: { key:"L", label:"Love", icon:"❤️", tagline:"Others-first in a me-first culture", color:"#ff4d4d", bg:"#fff0f0", border:"#ff8c00",
-       scoreMeaning: "0=Never • 1=Rarely • 2=Sometimes • 3=Consistently puts others first",
-       strong: ["Celebrates teammates' success", "Shows genuine kindness", "Puts team above self"],
-       weak:   ["Selfish on and off the field", "Dismisses or ignores teammates", "Only cheers for own highlights"],
-       develop: ["After each game, name one teammate who helped you win", "Do one act of encouragement before you leave the field", "Pray: 'Lord, help me love my teammates the way You love me'"] },
-  P: { key:"P", label:"Peace", icon:"☮️", tagline:"Calm anchored in Christ", color:"#00b36b", bg:"#f0fff4", border:"#ff8c00",
-       scoreMeaning: "0=Constant anxiety • 1=Occasional calm • 2=Usually calm • 3=Peace that guards the heart",
-       strong: ["Stays composed under pressure", "Calms teammates in tense moments", "Bounces back quickly from mistakes"],
-       weak:   ["Anxious or panicked when things go wrong", "Spreads tension to teammates", "Dwells on errors during play"],
-       develop: ["Practice three slow breaths before any big moment", "Write down one worry this week and give it to God in prayer", "Memorize Phil. 4:7 — let it anchor your pregame routine"] },
-  S: { key:"S", label:"Self-Control", icon:"🛡️", tagline:"Responding instead of reacting", color:"#0077cc", bg:"#f0f8ff", border:"#ff8c00",
-       scoreMeaning: "0=Frequent outbursts • 1=Improving • 2=Usually controlled • 3=Strong self-discipline",
-       strong: ["Responds to bad calls without blowing up", "Keeps emotions in check under provocation", "Leads by example in discipline"],
-       weak:   ["Frequent outbursts or meltdowns", "Argues with officials or coaches", "Lets frustration hurt performance"],
-       develop: ["Identify your #1 trigger — name it, then make a plan for it", "After a bad call, count to 5 before you react", "Ask a trusted teammate to hold you accountable this week"] },
-  G: { key:"G", label:"Gentleness", icon:"🌿", tagline:"Strength under control", color:"#9c4dff", bg:"#f8f0ff", border:"#ff8c00",
-       scoreMeaning: "0=Often harsh • 1=Sometimes gentle • 2=Usually gentle • 3=Strength under control",
-       strong: ["Encourages struggling teammates", "Competes hard without being cruel", "Uses words that build up, not tear down"],
-       weak:   ["Often harsh or cutting with words", "Intimidates or belittles others", "Confuses meanness with toughness"],
-       develop: ["Before criticizing a teammate, ask: 'Is this kind AND true?'", "Find one struggling player this week and intentionally encourage them", "Journal: where did strength AND gentleness show up together today?"] },
-  H: { key:"H", label:"Humility", icon:"🙏", tagline:"Playing from identity, not for identity", color:"#ff8c00", bg:"#fff8f0", border:"#ff8c00",
-       scoreMeaning: "0=Very prideful • 1=Occasional humility • 2=Growing humility • 3=Consistently humble",
-       strong: ["Credits teammates and coaches for success", "Accepts coaching without defensiveness", "Secure enough to celebrate others"],
-       weak:   ["Takes credit, deflects blame", "Gets defensive when corrected", "Needs to be the star"],
-       develop: ["After your next win, publicly credit two specific teammates", "When corrected by a coach, respond: 'Thank you, I'll work on that'", "Ask yourself: 'Am I playing TO prove something or FROM knowing who I am?'"] },
-  Gr: { key:"Gr", label:"Gratitude", icon:"🙌", tagline:"Thankful in all circumstances", color:"#ffaa00", bg:"#fffdf0", border:"#ff8c00",
-       scoreMeaning: "0=Very entitled • 1=Occasional thanks • 2=Usually grateful • 3=Thankful in all circumstances",
-       strong: ["Thanks coaches, officials, and opponents", "Grateful for the opportunity to compete", "Positive attitude win or lose"],
-       weak:   ["Entitled attitude about playing time or roles", "Rarely thanks others", "Complains about conditions, calls, or teammates"],
-       develop: ["Start every practice with one thing you're grateful for about this team", "Write a one-line thank-you to a coach or teammate this week", "After a loss, find three genuine things to be thankful for before you leave"] },
-  J: { key:"J", label:"Joy", icon:"🎉", tagline:"Delight that outlasts the score", color:"#ff6600", bg:"#fff4f0", border:"#ff8c00",
-       scoreMeaning: "0=Joy is gone • 1=Rare joy • 2=Usually joyful • 3=Consistent delight",
-       strong: ["Genuine enjoyment of the game", "Joy that doesn't depend on the scoreboard", "Lifts the energy of those around them"],
-       weak:   ["Only happy when winning", "Drains team energy with negativity", "Has lost the love of the game"],
-       develop: ["Recall why you first fell in love with this sport — write it down", "Find one moment in each practice to just enjoy the game", "Remind yourself: the scoreboard is temporary, but who you're becoming is not"] }
-};
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="search" id="search-input" placeholder="Search tactics, concepts…" autocomplete="off" autocorrect="off" spellcheck="false">
+  </div>
+</header>
 
-const SCORE_LABELS = ["Missing", "Emerging", "Developing", "Strong"];
+<!-- ═══ ACCORDION SECTIONS ════════════════════════════════════ -->
+<main id="accordion-root">
 
-// ─── HELPERS ──────────────────────────────────────────────────────────────────
-function getCombo(scores) {
-  const strong = Object.values(scores).filter(v => v === 3).length;
-  const developing = Object.values(scores).filter(v => v >= 2).length;
-  const avg = (Object.values(scores).reduce((a,b) => a + b, 0) / 7).toFixed(1);
+  <!-- 1. The Evolving Fireground -->
+  <details id="sec-1">
+    <summary>
+      <span class="section-num">01</span>
+      <span class="section-emoji">📊</span>
+      <span class="section-title">The Evolving Fireground – Research vs Tradition</span>
+    </summary>
+    <div class="section-body">
+      <ul>
+        <li>Modern fire research — UL FSRI, NIST, and Underwriters Laboratories — has fundamentally challenged tactics that predate synthetic fuels, engineered lumber, and open-floor-plan construction.</li>
+        <li>Legacy doctrine ("hit it hard from the yard is wrong," "don't put water on the fire from outside") emerged from an era of solid wood construction and natural-fiber contents — neither applies to today's residential fires.</li>
+        <li>Sean Gray and P.J. Norwood synthesized hundreds of full-scale fire experiments into <em>The Evolving Fireground</em> to give company officers a research-backed framework for entry-point and flow-path decisions.</li>
+        <li>The "tradition vs. research" gap is a life-safety issue: tactics that feel aggressive may actually degrade interior conditions before crews reach the seat of the fire.</li>
+        <li>Thermal imaging data from UL experiments shows flow paths carrying superheated gases can kill a firefighter within seconds — understanding this physics is non-negotiable pre-entry intel.</li>
+        <li>Gray argues that evidence-based tactics are not timid or defensive — they are tactically superior because they account for fire dynamics that cannot be seen with the naked eye on arrival.</li>
+        <li>Every tactic in the book is traceable to a specific experiment, not anecdote — this is the foundational shift from "how we've always done it" to "what the science shows."</li>
+      </ul>
 
-  if (strong >= 5) return { label: "Kingdom Competitor", icon: "🏆", desc: `Avg ${avg}/3`, color: C.orange, progress: 95 };
-  if (developing >= 6) return { label: "Strong Disciple", icon: "🌟", desc: `Avg ${avg}/3`, color: C.green, progress: 85 };
-  return { label: "Developing Disciple", icon: "🌱", desc: `Avg ${avg}/3`, color: "#fd7e14", progress: Math.round(developing / 7 * 100) };
-}
+      <div class="tac-box">
+        <div class="tac-label">Tactical Move</div>
+        <p>On every dispatch, ask: <strong>What does the research say about this structure type and fire load?</strong> Modern townhomes with open floor plans behave nothing like the 1960s ranch you trained on. Commit to knowing the science before you commit to a door.</p>
+      </div>
 
-function calculateTeamProgress(athletes) {
-  if (athletes.length === 0) return { avgScore: "0.0", strongPercent: 0, totalAthletes: 0 };
-  let totalScore = 0, totalStrong = 0;
-  const totalVirtues = athletes.length * 7;
-
-  athletes.forEach(a => {
-    const scores = Object.values(a.scores || {});
-    totalScore += scores.reduce((a,b) => a + b, 0);
-    totalStrong += scores.filter(v => v === 3).length;
-  });
-
-  const avgScore = (totalScore / totalVirtues).toFixed(1);
-  const strongPercent = Math.round((totalStrong / totalVirtues) * 100);
-
-  return { avgScore, strongPercent, totalAthletes: athletes.length };
-}
-
-// ─── MODALS ───────────────────────────────────────────────────────────────────
-function Modal({title, onClose, children}) {
-  return (
-    <div style={{position:"fixed", inset:0, background:"rgba(0,0,0,0.75)", zIndex:500, display:"flex", alignItems:"center", justifyContent:"center"}} onClick={e=>e.target===e.currentTarget&&onClose()}>
-      <div style={{background:"#fff", borderRadius:16, width:"92%", maxWidth:720, maxHeight:"92vh", overflow:"hidden", boxShadow:"0 25px 70px rgba(0,0,0,0.25)"}}>
-        <div style={{padding:"18px 24px", borderBottom:"1px solid #dee2e6", display:"flex", justifyContent:"space-between", alignItems:"center"}}>
-          <span style={{fontSize:21, fontWeight:800, color:C.orange}}>{title}</span>
-          <button onClick={onClose} style={{fontSize:24, background:"none", border:"none", color:"#666"}}>✕</button>
-        </div>
-        <div style={{padding:24, overflowY:"auto", maxHeight:"78vh"}}>{children}</div>
+      <div class="check-row">
+        <input type="checkbox" id="chk-1" data-section="1">
+        <label for="chk-1">Section Complete — Concept Locked In</label>
       </div>
     </div>
-  );
-}
+  </details>
 
-function ConfirmDelete({name, onConfirm, onCancel}) {
-  return (
-    <Modal title="Delete Athlete" onClose={onCancel}>
-      <p style={{fontSize:16, marginBottom:24}}>Are you sure you want to permanently delete <strong>{name}</strong>?</p>
-      <p style={{color:"#ef4444", marginBottom:24}}>This cannot be undone.</p>
-      <div style={{display:"flex", gap:12, justifyContent:"flex-end"}}>
-        <button onClick={onCancel} style={{padding:"12px 24px", border:"none", background:"#ddd", borderRadius:10}}>Cancel</button>
-        <button onClick={onConfirm} style={{padding:"12px 28px", border:"none", background:"#ef4444", color:"#fff", borderRadius:10, fontWeight:700}}>Yes, Delete</button>
-      </div>
-    </Modal>
-  );
-}
+  <!-- 2. Modern Fire Behavior -->
+  <details id="sec-2">
+    <summary>
+      <span class="section-num">02</span>
+      <span class="section-emoji">🔥</span>
+      <span class="section-title">Modern Fire Behavior &amp; Fire Dynamics</span>
+    </summary>
+    <div class="section-body">
+      <ul>
+        <li><strong>Heat Release Rate (HRR)</strong> is the single most important metric in modern fire dynamics. Synthetic polyurethane foam furniture releases energy 4–8× faster than legacy natural-fiber contents — your window of survivability is dramatically shorter.</li>
+        <li>Modern homes reach flashover 7–8× faster than homes did in 1970 — UL FSRI documented legacy rooms taking 29 minutes vs. modern rooms in under 4 minutes.</li>
+        <li><strong>Flow path control</strong> is the master variable. Every door you open creates or intensifies a bidirectional or unidirectional flow path connecting the fire to oxygen — and to your crew.</li>
+        <li>Ventilation-controlled fires (the norm in modern tightly-built construction) are primed to dramatically escalate with any new air introduction — entry without suppression coordination is a trigger event.</li>
+        <li>The "smoke showing" on arrival often represents a ventilation-limited fire sitting at flashover threshold — one door open can push it over.</li>
+        <li>Engineered lumber (LVL, OSB, parallel-chord trusses) fails catastrophically under fire load — structural collapse timelines are now measured in minutes, not the traditional half-hour assumption.</li>
+        <li>Thermal layering is a myth in a moving flow path — gases mix violently, and "staying low" does not protect crews the way it did in slower legacy fires.</li>
+        <li><strong>Cooling effect:</strong> Water applied at the right point in the flow path cools gases ahead of crews, buying survivable time — a critical Sean Gray emphasis.</li>
+      </ul>
 
-// ─── EDIT MODAL ───────────────────────────────────────────────────────────────
-function EditModal({person, onSave, onClose}) {
-  const [data, setData] = useState({...person, notes: person.notes || ""});
-
-  const updateScore = (key, value) => setData(prev => ({...prev, scores: {...prev.scores, [key]: Number(value)}}));
-
-  return (
-    <Modal title={data.id ? "Edit Athlete" : "Add New Athlete"} onClose={onClose}>
-      <input placeholder="Athlete Name *" value={data.name||""} onChange={e=>setData({...data,name:e.target.value})} style={{width:"100%", padding:14, fontSize:17, border:`2px solid ${C.border}`, borderRadius:10, marginBottom:12}} />
-      <input placeholder="Role / Team (optional)" value={data.role||""} onChange={e=>setData({...data,role:e.target.value})} style={{width:"100%", padding:14, fontSize:17, border:`2px solid ${C.border}`, borderRadius:10, marginBottom:20}} />
-
-      <div style={{marginBottom:20}}>
-        <div style={{fontWeight:700, color:C.orange, marginBottom:12}}>Score Each Virtue (0–3)</div>
-        {Object.values(VIRTUES).map(t => (
-          <div key={t.key} style={{marginBottom:16, padding:16, background:"#fff", border:`1px solid ${t.border}`, borderRadius:12}}>
-            <div style={{display:"flex", alignItems:"center", gap:12, marginBottom:8}}>
-              <span style={{fontSize:28}}>{t.icon}</span>
-              <div style={{flex:1, fontWeight:700, color:t.color}}>{t.label}</div>
-            </div>
-            <div style={{fontSize:13, color:"#555", marginBottom:10}}>{t.scoreMeaning}</div>
-            <div style={{display:"flex", gap:6}}>
-              {[0,1,2,3].map(n => (
-                <button key={n} onClick={()=>updateScore(t.key,n)} style={{flex:1, padding:"10px", borderRadius:8, background: data.scores[t.key]===n ? C.orange : "#f1f3f5", color: data.scores[t.key]===n ? "#fff" : "#333", fontWeight:700}}>
-                  {n}
-                </button>
-              ))}
-            </div>
-          </div>
-        ))}
+      <div class="tac-box">
+        <div class="tac-label">Pro Tip</div>
+        <p><strong>Read the smoke, not just the flame.</strong> High-velocity, turbulent, dark smoke pushing hard under pressure signals a ventilation-limited fire at a critical transition point. Delay entry, cool the flow path, and coordinate suppression before the door comes open.</p>
       </div>
 
-      <div style={{marginBottom:20}}>
-        <div style={{fontWeight:700, marginBottom:8}}>Notes / Observations / Prayers</div>
-        <textarea value={data.notes} onChange={e=>setData({...data, notes:e.target.value})} placeholder="Key moments, growth areas, specific prayers..." style={{width:"100%", height:130, padding:14, border:`2px solid ${C.border}`, borderRadius:10, resize:"vertical"}} />
+      <div class="check-row">
+        <input type="checkbox" id="chk-2" data-section="2">
+        <label for="chk-2">Section Complete — Concept Locked In</label>
       </div>
-
-      <div style={{display:"flex", gap:12, justifyContent:"flex-end"}}>
-        <button onClick={onClose} style={{padding:"12px 24px", border:"none", background:"#ddd", borderRadius:10}}>Cancel</button>
-        <button onClick={()=>onSave(data)} style={{padding:"12px 32px", border:"none", background:C.orange, color:"#fff", borderRadius:10, fontWeight:700}} disabled={!data.name?.trim()}>💾 Save Changes</button>
-      </div>
-    </Modal>
-  );
-}
-
-// ─── PERSON DETAIL ────────────────────────────────────────────────────────────
-function PersonDetail({person, onClose, onEdit}) {
-  const [tab, setTab] = useState("assess");
-  const combo = getCombo(person.scores);
-
-  return (
-    <Modal title={person.name} onClose={onClose}>
-      <div style={{display:"flex", justifyContent:"space-between", marginBottom:20}}>
-        <div>
-          <div style={{fontSize:52}}>{combo.icon}</div>
-          <div style={{fontSize:24, fontWeight:800, color:combo.color}}>{combo.label}</div>
-        </div>
-        <button onClick={()=>{ onEdit(person); onClose(); }} style={{background:C.orange, color:"#fff", border:"none", padding:"10px 22px", borderRadius:10, fontWeight:700}}>✏ Edit</button>
-      </div>
-
-      <div style={{marginBottom:24}}>
-        <div style={{display:"flex", justifyContent:"space-between", fontSize:14, marginBottom:8}}>
-          <span>Character Progress</span>
-          <span>{combo.progress}%</span>
-        </div>
-        <div className="progress-bar">
-          <div className="progress-fill" style={{width: `${combo.progress}%`, background: combo.progress > 80 ? "linear-gradient(90deg,#00b36b,#34d399)" : combo.progress > 50 ? "linear-gradient(90deg,#ff8c00,#ffaa00)" : "#dc3545"}} />
-        </div>
-        <div style={{fontSize:13, color:C.textMuted, marginTop:6}}>
-          Last updated: {person.lastUpdated ? new Date(person.lastUpdated).toLocaleDateString() : "Never"}
-        </div>
-      </div>
-
-      <div style={{display:"flex", borderBottom:"3px solid #ff8c00", marginBottom:20}}>
-        {["assess","develop","notes"].map(t => (
-          <button key={t} onClick={()=>setTab(t)} style={{flex:1, padding:"14px", fontWeight:700, background:tab===t?C.orange:"#f1f3f5", color:tab===t?"#fff":"#333", border:"none"}}>
-            {t==="assess"?"📊 Profile":t==="develop"?"🛠 Develop":"📝 Notes"}
-          </button>
-        ))}
-      </div>
-
-      {tab==="assess" && Object.entries(person.scores).map(([k,v]) => {
-        const t = VIRTUES[k];
-        const showHas = v >= 2;
-        return (
-          <div key={k} style={{marginBottom:20, background:"#fff", border:`2px solid ${t.border}`, borderRadius:14, overflow:"hidden"}}>
-            <div style={{background:t.bg, padding:"16px 20px", display:"flex", alignItems:"center", gap:16}}>
-              <span style={{fontSize:42}}>{t.icon}</span>
-              <div style={{flex:1}}><div style={{fontSize:21, fontWeight:800, color:t.color}}>{t.label}</div></div>
-              <span style={{fontSize:18, fontWeight:700}}>{v}/3</span>
-            </div>
-            <div style={{padding:"20px"}}>
-              {(showHas ? t.strong : t.weak).map((s,i) => (
-                <div key={i} style={{marginBottom:6}}>{showHas?"→":"–"} {s}</div>
-              ))}
-            </div>
-          </div>
-        );
-      })}
-
-      {tab==="develop" && (
-        <div>
-          {Object.entries(person.scores).map(([k,v]) => {
-            const t = VIRTUES[k];
-            return (
-              <div key={k} style={{marginBottom:20, background:"#fff", border:`2px solid ${t.border}`, borderRadius:14, overflow:"hidden"}}>
-                <div style={{background:t.bg, padding:"14px 20px", display:"flex", alignItems:"center", gap:12}}>
-                  <span style={{fontSize:28}}>{t.icon}</span>
-                  <div style={{fontSize:18, fontWeight:800, color:t.color, flex:1}}>{t.label}</div>
-                  <span style={{fontSize:14, color:C.textMuted, background:"#fff", padding:"4px 10px", borderRadius:20, fontWeight:700}}>{SCORE_LABELS[v]}</span>
-                </div>
-                <div style={{padding:"16px 20px"}}>
-                  {t.develop.map((step,i) => (
-                    <div key={i} style={{display:"flex", gap:12, marginBottom:10, alignItems:"flex-start"}}>
-                      <span style={{background:C.orange, color:"#fff", borderRadius:"50%", width:22, height:22, display:"flex", alignItems:"center", justifyContent:"center", fontSize:12, fontWeight:800, flexShrink:0}}>{i+1}</span>
-                      <span style={{fontSize:14, color:C.text, lineHeight:1.5}}>{step}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      )}
-
-      {tab==="notes" && (
-        <div style={{background:"#fff", border:`1px solid ${C.border}`, borderRadius:12, padding:24, minHeight:200, whiteSpace:"pre-wrap", fontSize:15}}>
-          {person.notes || "No notes added yet."}
-        </div>
-      )}
-    </Modal>
-  );
-}
-
-const BLANK_ATHLETE = { id:"", name:"", role:"", notes:"", scores:{L:1,P:1,S:1,G:1,H:1,Gr:1,J:1}, lastUpdated: null };
-
-// ─── MAIN APP ─────────────────────────────────────────────────────────────────
-function App() {
-  const [tab, setTab] = useState("athletes");
-  const [athletes, setAthletes] = useState(() => load("awaygame_athletes_v1", []));
-  const [editing, setEditing] = useState(null);
-  const [viewing, setViewing] = useState(null);
-  const [deleteConfirm, setDeleteConfirm] = useState(null);
-
-  function saveAthlete(p) {
-    const updated = {...p, id: p.id || uid(), lastUpdated: Date.now()};
-    const next = p.id ? athletes.map(x => x.id === p.id ? updated : x) : [...athletes, updated];
-    setAthletes(next);
-    save("awaygame_athletes_v1", next);
-    setEditing(null);
-  }
-
-  function deleteAthlete(id) {
-    const next = athletes.filter(a => a.id !== id);
-    setAthletes(next);
-    save("awaygame_athletes_v1", next);
-    setDeleteConfirm(null);
-    if (viewing && viewing.id === id) setViewing(null);
-  }
-
-  const teamStats = calculateTeamProgress(athletes);
-
-  return (
-    <div style={{minHeight:"100vh", background:"#f8f9fa"}}>
-      {/* HEADER */}
-      <div style={{background:"#fff", borderBottom:"4px solid #ff8c00", padding:"0 24px", height:76, display:"flex", alignItems:"center", justifyContent:"space-between", boxShadow:"0 3px 12px rgba(0,0,0,0.1)"}}>
-        <div>
-          <div style={{fontFamily:"'Barlow Condensed',sans-serif", fontWeight:900, fontSize:32, letterSpacing:1.5, color:C.orange}}>AWAY GAME</div>
-          <div style={{fontSize:13, color:"#555"}}>Christian Parent’s Playbook</div>
-        </div>
-        <div style={{display:"flex", gap:8}}>
-          <button onClick={()=>setTab("athletes")} style={{padding:"10px 22px", borderRadius:10, background:tab==="athletes"?C.orange:"#fff", color:tab==="athletes"?"#fff":"#333", fontWeight:700, border:"2px solid #ff8c00"}}>👥 My Athletes</button>
-          <button onClick={()=>setTab("playbook")} style={{padding:"10px 22px", borderRadius:10, background:tab==="playbook"?C.orange:"#fff", color:tab==="playbook"?"#fff":"#333", fontWeight:700, border:"2px solid #ff8c00"}}>📖 The Playbook</button>
-        </div>
-      </div>
-
-      {tab === "athletes" && (
-        <div style={{padding:24}}>
-          {/* TEAM PROGRESS DASHBOARD */}
-          {athletes.length > 0 && (
-            <div className="team-card" style={{marginBottom:32}}>
-              <div style={{fontSize:20, fontWeight:800, marginBottom:16, color:C.orange}}>Team Progress Overview</div>
-              <div style={{display:"grid", gridTemplateColumns:"repeat(auto-fit, minmax(180px, 1fr))", gap:20}}>
-                <div>
-                  <div style={{fontSize:13, color:C.textMuted}}>Team Average Score</div>
-                  <div style={{fontSize:32, fontWeight:800, color:C.orange}}>{teamStats.avgScore}</div>
-                  <div style={{fontSize:13}}>out of 3.0</div>
-                </div>
-                <div>
-                  <div style={{fontSize:13, color:C.textMuted}}>Strong Virtues</div>
-                  <div style={{fontSize:32, fontWeight:800, color: teamStats.strongPercent > 70 ? C.green : C.orange}}>{teamStats.strongPercent}%</div>
-                </div>
-                <div>
-                  <div style={{fontSize:13, color:C.textMuted}}>Athletes Tracked</div>
-                  <div style={{fontSize:32, fontWeight:800}}>{teamStats.totalAthletes}</div>
-                </div>
-              </div>
-            </div>
-          )}
-
-          <div style={{display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:28}}>
-            <h1 style={{fontSize:28, fontWeight:800}}>My Athletes</h1>
-            <button onClick={()=>setEditing(BLANK_ATHLETE)} style={{background:C.orange, color:"#fff", border:"none", padding:"12px 28px", borderRadius:12, fontWeight:700}}>＋ Add Athlete</button>
-          </div>
-
-          {athletes.length === 0 ? (
-            <div style={{textAlign:"center", padding:"120px 20px", color:"#666"}}>
-              <div style={{fontSize:80}}>⚽️🏀🏈</div>
-              <div style={{fontSize:24, margin:"20px 0"}}>Start building your team’s character</div>
-              <button onClick={()=>setEditing(BLANK_ATHLETE)} style={{background:C.orange, color:"#fff", padding:"14px 36px", borderRadius:12, fontSize:17, fontWeight:700}}>Add Your First Athlete</button>
-            </div>
-          ) : (
-            <div style={{display:"grid", gridTemplateColumns:"repeat(auto-fill, minmax(310px, 1fr))", gap:20}}>
-              {athletes.map(p => {
-                const combo = getCombo(p.scores);
-                return (
-                  <div key={p.id} style={{background:"#fff", border:`1px solid ${C.border}`, borderRadius:16, padding:22, boxShadow:"0 6px 20px rgba(0,0,0,0.07)", position:"relative"}}>
-                    <button 
-                      onClick={(e)=>{e.stopPropagation(); setDeleteConfirm(p);}} 
-                      className="delete-btn" 
-                      style={{position:"absolute", top:12, right:12}}
-                    >
-                      🗑
-                    </button>
-                    
-                    <div onClick={()=>setViewing(p)} style={{cursor:"pointer"}}>
-                      <div style={{fontSize:22, fontWeight:800, marginBottom:8}}>{p.name}</div>
-                      {p.role && <div style={{color:C.textSub, marginBottom:12}}>{p.role}</div>}
-                      
-                      <div style={{display:"flex", gap:8, flexWrap:"wrap", marginBottom:16}}>
-                        {Object.entries(p.scores).map(([k,v]) => (
-                          <div key={k} style={{background:VIRTUES[k].bg, padding:"6px 10px", borderRadius:8, fontSize:14}}>{VIRTUES[k].icon} {v}</div>
-                        ))}
-                      </div>
-
-                      <div style={{marginBottom:12}}>
-                        <div className="progress-bar">
-                          <div className="progress-fill" style={{width: `${combo.progress}%`, background: combo.progress > 80 ? "linear-gradient(90deg,#00b36b,#34d399)" : combo.progress > 50 ? "linear-gradient(90deg,#ff8c00,#ffaa00)" : "#dc3545"}} />
-                        </div>
-                      </div>
-
-                      <div style={{fontSize:13, color:C.textMuted}}>Last updated: {p.lastUpdated ? new Date(p.lastUpdated).toLocaleDateString() : "Never"}</div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </div>
-      )}
-
-      {tab === "playbook" && (
-        <div style={{padding:24, maxWidth:820, margin:"0 auto"}}>
-          <h2 style={{color:C.orange, marginBottom:8}}>The Seven Virtues</h2>
-          <p style={{color:C.textSub, marginBottom:32}}>Fruit of the Spirit applied to youth sports.</p>
-          {Object.values(VIRTUES).map(t => (
-            <div key={t.key} style={{marginBottom:24, background:"#fff", border:`1px solid ${t.border}`, borderRadius:16, padding:24}}>
-              <div style={{display:"flex", alignItems:"center", gap:16}}>
-                <span style={{fontSize:48}}>{t.icon}</span>
-                <div>
-                  <div style={{fontSize:22, fontWeight:800, color:t.color}}>{t.label}</div>
-                  <div style={{color:C.textSub}}>"{t.tagline}"</div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {editing && <EditModal person={editing} onSave={saveAthlete} onClose={()=>setEditing(null)} />}
-      {viewing && <PersonDetail person={viewing} onClose={()=>setViewing(null)} onEdit={p=>{setViewing(null); setEditing(p);}} />}
-      {deleteConfirm && <ConfirmDelete name={deleteConfirm.name} onConfirm={()=>deleteAthlete(deleteConfirm.id)} onCancel={()=>setDeleteConfirm(null)} />}
     </div>
-  );
-}
+  </details>
 
-const root = ReactDOM.createRoot(document.getElementById("root"));
-root.render(React.createElement(App));
+  <!-- 3. Myth of Unburned Side -->
+  <details id="sec-3">
+    <summary>
+      <span class="section-num">03</span>
+      <span class="section-emoji">💡</span>
+      <span class="section-title">The Myth of "Attack from the Unburned Side"</span>
+    </summary>
+    <div class="section-body">
+      <ul>
+        <li>The traditional rule — "always attack from the unburned side to push fire away from uninvolved areas" — is not universally correct and is directly contradicted by modern fire experiments.</li>
+        <li>Attacking from the unburned side forces crews to <strong>travel through the flow path</strong> — the highest-risk corridor in any structure fire — to reach the seat of the fire.</li>
+        <li>Flow path physics: fire gases travel from high pressure (fire room) toward lower pressure (opening/egress point). Entry from the unburned side places the crew directly in the path of these superheated, potentially ignitable gases.</li>
+        <li>UL FSRI experiments consistently show that water application from the unburned-side entry point can drive heat and steam toward victim locations and trapped occupants — the opposite of the intended effect.</li>
+        <li>The "push fire" argument assumes a two-dimensional structure. Real structures have multiple compartments, connecting hallways, and vertical flow paths — "pushing" fire is rarely controlled or predictable.</li>
+        <li>In many scenarios, the unburned-side entry prolongs crew exposure to the fire environment compared to a coordinated burned-side approach that directly interrupts the fire's oxygen supply.</li>
+        <li>Gray's key point: this myth persists because it <em>feels</em> tactically logical — you're not going toward the fire — but the physics of flow paths makes it the more dangerous option in many scenarios.</li>
+        <li>This is not a blanket condemnation of unburned-side entry — context matters. The point is that it should never be the <em>default</em> without a flow-path and access analysis.</li>
+      </ul>
+
+      <div class="tac-box">
+        <div class="tac-label">Tactical Move</div>
+        <p><strong>Map the flow path before you pick your door.</strong> Ask: "If I enter here, am I moving with the flow or across it?" Entering from the unburned side and advancing toward fire means you are moving against a freight train of superheated gases. Know what you're walking into before the door opens.</p>
+      </div>
+
+      <div class="check-row">
+        <input type="checkbox" id="chk-3" data-section="3">
+        <label for="chk-3">Section Complete — Concept Locked In</label>
+      </div>
+    </div>
+  </details>
+
+  <!-- 4. Attack from Burned Side -->
+  <details id="sec-4">
+    <summary>
+      <span class="section-num">04</span>
+      <span class="section-emoji">🪜</span>
+      <span class="section-title">Attack from the Burned Side – When &amp; Why It Wins</span>
+    </summary>
+    <div class="section-body">
+      <ul>
+        <li><strong>Core concept:</strong> Attacking from the burned side means entering and advancing from the side of the structure that the fire has already consumed — positioning crews to work <em>with</em> the flow path, not against it.</li>
+        <li>The burned side offers three tactical advantages: (1) reduced fuel load in the entry corridor, (2) crews moving away from rather than toward the highest-temperature gas layer, and (3) direct access to the seat of the fire with less unprotected travel.</li>
+        <li>This approach positions the crew <strong>between the fire and the oxygen</strong> — interrupting the flow path at its source rather than its destination.</li>
+        <li>Water application from the burned side rapidly cools the fire compartment and the gases moving through the flow path, improving conditions for both occupants and crews in uninvolved areas of the structure.</li>
+        <li>UL FSRI data showed that water applied from the burned side reduced temperatures in the structure within 30 seconds — dramatically faster than interior crew advancement from the unburned side.</li>
+        <li>Burned-side entry does not mean entering a fully-involved compartment — it means entering from the side that gives the most direct, lowest-risk path to the fire's seat using the structural conditions that already exist.</li>
+        <li>When the burned side is exterior-accessible (e.g., a breached wall, burned-out window, or rear door of a fire apartment), it often allows water-on-fire faster than forcing entry and advancing through a smoke-filled hallway from the unburned side.</li>
+        <li><strong>Occupant survivability:</strong> Faster fire control from the burned side reduces the total heat, smoke, and gas released into the structure — better for any victim still inside.</li>
+        <li>This tactic requires reconnaissance — you must confirm structural integrity of the burned side before committing to it. It is a deliberate, risk-calibrated decision, not a reckless one.</li>
+      </ul>
+
+      <div class="tac-box">
+        <div class="tac-label">Tactical Move — The Gray Standard</div>
+        <p><strong>"Get water on the fire from the closest safe point."</strong> If that point is the burned side, use it. Your job is to interrupt combustion as fast as possible. Faster fire control equals faster search conditions, better victim survivability, and reduced structural deterioration. Distance and tradition are not your friends here.</p>
+      </div>
+
+      <div class="check-row">
+        <input type="checkbox" id="chk-4" data-section="4">
+        <label for="chk-4">Section Complete — Concept Locked In</label>
+      </div>
+    </div>
+  </details>
+
+  <!-- 5. Exterior & Transitional Attack -->
+  <details id="sec-5">
+    <summary>
+      <span class="section-num">05</span>
+      <span class="section-emoji">🌫️</span>
+      <span class="section-title">Exterior &amp; Transitional Attack Tactics</span>
+    </summary>
+    <div class="section-body">
+      <ul>
+        <li><strong>Transitional attack</strong> — a brief application of water from an exterior position before interior crews commit — is a research-validated tactic that dramatically reduces interior temperatures and improves survivability conditions before entry.</li>
+        <li>A 15–30 second exterior knock-down through a window or doorway can reduce compartment temperatures by hundreds of degrees, converting a near-flashover environment into a tenable one for crews and occupants.</li>
+        <li>The anti-"transitional attack" argument — that it "pushes steam onto victims" — has been directly tested in UL experiments and shown to be largely inaccurate in most residential scenarios. Steam injuries to victims are minimized when the application is controlled and brief.</li>
+        <li>Exterior water application is especially effective when it disrupts the fire at its source before the flow path has fully developed — essentially a flow-path interruption from outside the structure.</li>
+        <li>Gray's framework: <strong>Transitional → Coordinate → Commit.</strong> Apply exterior water, communicate with crew, then transition to interior attack — do not skip the coordination step.</li>
+        <li>Fog patterns vs. straight stream: A brief, pulsed straight stream through a window targets the fire directly; a wide fog pattern applied at an opening creates a steam-conversion event that cools gases through the flow path — both have their place but require different techniques.</li>
+        <li>Exterior attack does not mean "surround and drown." A controlled, deliberate exterior application to reduce fire load — then aggressive interior attack — is the research-backed progression.</li>
+        <li>In large-area fires, garden apartment complexes, and taxpayer buildings, exterior streams may be necessary to control extension while interior crews position — this is not defeat, it is tactical resource management.</li>
+        <li>Always coordinate exterior water with interior teams — simultaneous application and entry without communication is the way steam and flow-path redirection injures crews.</li>
+      </ul>
+
+      <div class="tac-box">
+        <div class="tac-label">Pro Tip</div>
+        <p><strong>15 seconds of exterior water before entry is not "defensive" — it's tactical superiority.</strong> You are pre-conditioning the environment your crew is about to enter. Any IC who calls this hesitation doesn't understand the physics. Brief. Coordinated. Then go.</p>
+      </div>
+
+      <div class="check-row">
+        <input type="checkbox" id="chk-5" data-section="5">
+        <label for="chk-5">Section Complete — Concept Locked In</label>
+      </div>
+    </div>
+  </details>
+
+  <!-- 6. Implementation & Safety -->
+  <details id="sec-6">
+    <summary>
+      <span class="section-num">06</span>
+      <span class="section-emoji">🛡️</span>
+      <span class="section-title">Implementation, Case Studies &amp; Firefighter Safety</span>
+    </summary>
+    <div class="section-body">
+      <ul>
+        <li><strong>The 2014 Governor's Island experiments</strong> (UL/FDNY) were a landmark demonstration of flow-path-based tactics — and a direct influence on Gray and Norwood's work. Results showed coordinated exterior water application reduced interior temperatures by up to 1,000°F before interior crews advanced.</li>
+        <li>LODD analysis patterns: many residential firefighter fatalities involve crews entering ventilation-controlled structures without exterior suppression, triggering rapid fire progression — exactly the scenario these tactics are designed to prevent.</li>
+        <li><strong>Implementation challenge:</strong> The burned-side and transitional-attack approach requires pre-planning the tactic at the company level before the fire — you cannot train on these concepts for the first time at the scene.</li>
+        <li>Cultural resistance is the #1 implementation barrier. Gray is direct: tradition-based arguments that aren't grounded in physics are not tactics — they are habits, and habits kill firefighters.</li>
+        <li>Size-up criteria for burned-side entry: structural integrity of the burned corridor, confirmation of primary flow path direction, victim survivability profile (occupied? likely victim location?), and crew accountability before entry.</li>
+        <li>Coordinated door control is non-negotiable — one firefighter must control the entry door throughout the advance. Uncontrolled door opening is one of the most common factors in rapid fire progression events that injure interior crews.</li>
+        <li><strong>The "any fire, any time" mentality</strong> must be replaced with a size-up discipline that takes 60–90 seconds and produces a deliberate, flow-path-informed attack plan — Gray argues this is faster fire control, not slower response.</li>
+        <li>Post-incident analysis is essential: did the tactic reduce heat faster? Did interior conditions improve? Measuring outcomes builds institutional knowledge and gives company officers the data to change culture one shift at a time.</li>
+        <li>Sean Gray's bottom line: <em>"The bravest thing you can do on the modern fireground is make a decision based on science instead of tradition."</em></li>
+      </ul>
+
+      <div class="tac-box">
+        <div class="tac-label">Tactical Move — The Company Officer Standard</div>
+        <p><strong>Brief your crew before every shift on one fire dynamics principle.</strong> Make it 3 minutes. Flow paths, HRR, burned-side entry, door control — rotate through the concepts. When the real thing happens, the physics will already be in the muscle memory. That's how Gray's research saves lives: one firehouse conversation at a time.</p>
+      </div>
+
+      <div class="check-row">
+        <input type="checkbox" id="chk-6" data-section="6">
+        <label for="chk-6">Section Complete — Concept Locked In</label>
+      </div>
+    </div>
+  </details>
+
+  <div id="no-results">🔍 No matching sections found</div>
+</main>
+
+<!-- ═══ FOOTER ════════════════════════════════════════════════ -->
+<footer>
+  <strong>The Evolving Fireground • Attack From The Burned Side</strong><br>
+  Based on the work of <strong>Sean Gray</strong> &amp; P.J. Norwood<span class="divider">|</span>UL FSRI &amp; NIST Research<br>
+  Single-file app built for quick reference on the fireground, en route, or in the firehouse<br>
+  <span style="opacity:0.4; font-size:0.7rem; margin-top:6px; display:block;">Evidence-based tactics save lives • Science over tradition</span>
+</footer>
+
+<!-- ═══ JAVASCRIPT ════════════════════════════════════════════ -->
+<script>
+(function () {
+  'use strict';
+
+  const TOTAL = 6;
+  const STORAGE_KEY = 'sg_quickguide_v1';
+
+  // ─── Elements ────────────────────────────────────────────────
+  const allDetails  = Array.from(document.querySelectorAll('details[id^="sec-"]'));
+  const progressFill  = document.getElementById('progress-fill');
+  const progressLabel = document.getElementById('progress-label');
+  const searchInput   = document.getElementById('search-input');
+  const noResults     = document.getElementById('no-results');
+
+  // ─── State ───────────────────────────────────────────────────
+  let completed = loadState();
+
+  // ─── Init ────────────────────────────────────────────────────
+  function init() {
+    // Restore checkboxes & completed class
+    completed.forEach(idx => {
+      const chk = document.getElementById('chk-' + idx);
+      const det = document.getElementById('sec-' + idx);
+      if (chk) chk.checked = true;
+      if (det) det.classList.add('completed');
+    });
+    updateProgress();
+
+    // Wire checkboxes
+    for (let i = 1; i <= TOTAL; i++) {
+      const chk = document.getElementById('chk-' + i);
+      if (chk) {
+        chk.addEventListener('change', () => onCheckChange(chk, i));
+      }
+    }
+
+    // Wire accordion exclusive-open via toggle event
+    allDetails.forEach(det => {
+      det.addEventListener('toggle', onToggle);
+    });
+
+    // Wire search
+    searchInput.addEventListener('input', onSearch);
+  }
+
+  // ─── Exclusive accordion ─────────────────────────────────────
+  function onToggle(e) {
+    const opened = e.currentTarget;
+    if (opened.open) {
+      allDetails.forEach(det => {
+        if (det !== opened && det.open) {
+          det.open = false;
+        }
+      });
+    }
+  }
+
+  // ─── Checkbox logic ──────────────────────────────────────────
+  function onCheckChange(chk, idx) {
+    const det = document.getElementById('sec-' + idx);
+    if (chk.checked) {
+      if (!completed.includes(idx)) completed.push(idx);
+      if (det) det.classList.add('completed');
+    } else {
+      completed = completed.filter(n => n !== idx);
+      if (det) det.classList.remove('completed');
+    }
+    saveState();
+    updateProgress();
+  }
+
+  // ─── Progress bar ─────────────────────────────────────────────
+  function updateProgress() {
+    const count = completed.length;
+    const pct   = (count / TOTAL) * 100;
+    progressFill.style.width  = pct + '%';
+    progressLabel.textContent = count + ' / ' + TOTAL;
+  }
+
+  // ─── Search ───────────────────────────────────────────────────
+  function onSearch() {
+    const q = searchInput.value.trim().toLowerCase();
+    let visible = 0;
+
+    allDetails.forEach(det => {
+      if (!q) {
+        det.classList.remove('hidden-by-search');
+        visible++;
+        return;
+      }
+      // Search in summary text + body text
+      const text = det.textContent.toLowerCase();
+      if (text.includes(q)) {
+        det.classList.remove('hidden-by-search');
+        visible++;
+      } else {
+        det.classList.add('hidden-by-search');
+        // Close it if it was open
+        det.open = false;
+      }
+    });
+
+    noResults.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  // ─── localStorage ─────────────────────────────────────────────
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (_) {}
+    return [];
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(completed));
+    } catch (_) {}
+  }
+
+  // ─── Boot ─────────────────────────────────────────────────────
+  init();
+})();
 </script>
 </body>
 </html>
